@@ -1120,3 +1120,11 @@ Special thanks to **NTI** for providing the technical and freelancing training t
 <p align="center">
   Made with ❤️ using HTML, CSS, Bootstrap & JavaScript
 </p>
+
+---
+
+## Project status
+
+**Where this came from.** Team project: the final project of a 120-hour NTI web design training programme.
+
+**What I checked.** Static HTML, CSS and JavaScript; the pages were not opened in a browser for this README.

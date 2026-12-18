@@ -13,7 +13,8 @@
 
 ---
 
-## Table of Contents
+<details>
+<summary><strong>Table of Contents</strong></summary>
 
 - [Project Overview](#project-overview)
 - [Problem Statement & Objectives](#problem-statement--objectives)
@@ -29,6 +30,10 @@
 - [Quality Assurance & Limitations](#quality-assurance--limitations)
 - [Future Improvements](#future-improvements)
 - [Author & Contact](#author--contact)
+
+</details>
+
+---
 
 ---
 

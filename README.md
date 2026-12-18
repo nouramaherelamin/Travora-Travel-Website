@@ -76,36 +76,28 @@ Travelers planning trips often navigate fragmented interfaces for destination re
 ![Travora Homepage](docs/screenshots/homepage.png)
 *Main landing page featuring the sticky navigation bar, currency switcher, hero showcase, overlapping quick-search bar, and animated statistics section.*
 
-<table>
+<table width="100%">
   <tr>
     <td width="50%" align="center">
-      <strong>Destinations Catalog</strong><br/>
+      <strong>Destinations Catalog</strong><br/><br/>
       <img src="docs/screenshots/destinations.png" width="100%" alt="Travora Destinations"/><br/>
       <sub>Regional destination directory with tour count badges and interactive card hover transitions.</sub>
     </td>
     <td width="50%" align="center">
-      <strong>Tour Search & Multi-Criteria Filtering</strong><br/>
+      <strong>Tour Search & Multi-Criteria Filtering</strong><br/><br/>
       <img src="docs/screenshots/tour-search.png" width="100%" alt="Travora Tour Search"/><br/>
       <sub>Tour discovery with sidebar filters and live sorting.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <strong>Dynamic Tour Details</strong><br/>
-      <sub><code>?tour=austria</code></sub><br/>
-      <img src="docs/screenshots/tour-details.png" width="100%" alt="Travora Tour Details"/><br/>
-      <sub>Dynamic Austria itinerary, interactive gallery, pricing, and booking form.</sub>
-    </td>
-    <td width="50%" align="center">
-      <strong>Room Search & Accommodation Filtering</strong><br/>
+      <strong>Room Search & Accommodation Filtering</strong><br/><br/>
       <img src="docs/screenshots/room-search.png" width="100%" alt="Travora Room Search"/><br/>
       <sub>Accommodation search with price, category, amenities, and sorting filters.</sub>
     </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <strong>Photo Gallery</strong><br/>
-      <img src="docs/screenshots/gallery.png" width="75%" alt="Travora Photo Gallery"/><br/>
+    <td width="50%" align="center">
+      <strong>Photo Gallery</strong><br/><br/>
+      <img src="docs/screenshots/gallery.png" width="100%" alt="Travora Photo Gallery"/><br/>
       <sub>Travel showcase with lightbox preview, draggable scrolling, and thumbnail navigation.</sub>
     </td>
   </tr>

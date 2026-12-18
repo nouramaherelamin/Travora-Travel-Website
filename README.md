@@ -1,1122 +1,310 @@
-# ✈️ Travora — Travel & Tour Website
+<div align="center">
 
-<p align="center">
-  <strong>A Responsive Multi-Page Travel & Tourism Website</strong>
-</p>
+# Travora — Multi-Page Travel & Tourism Web Platform
 
-<p align="center">
-  Final Project — NTI Web Design Training Program
-</p>
+**A responsive, multi-page travel, tour, and hotel booking frontend built with HTML5, CSS3, Bootstrap 5.3.8, and Vanilla JavaScript.**
 
-<p align="center">
-  <strong>120 Hours Web Design & Freelancing Training</strong>
-</p>
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap_5.3.8-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
----
-
-## 🌍 About The Project
-
-**Travora** is a complete multi-page **Travel & Tourism Website** developed as the **Final Project of the NTI Web Design Training Program**.
-
-The project was developed collaboratively by a team of web designers and focuses on creating a complete travel website experience rather than a single landing page.
-
-Travora allows users to explore destinations, discover tours, search for travel options, browse accommodation, compare prices, read travel-related content, view galleries, and interact with different forms and website components.
-
-The project was designed with a strong focus on:
-
-* 🎨 Modern and consistent UI design
-* 📱 Responsive Web Design
-* 🧭 Clear website navigation
-* ⚡ Interactive user interfaces
-* 🧩 Reusable components and styling
-* 🔎 Search and filtering interfaces
-* 💱 Currency switching
-* 📝 Client-side form validation
-* 🎠 Interactive carousels
-* ✨ Hover effects and transitions
-* 🤝 Team collaboration
-* 🧪 Testing and debugging
-
-The project demonstrates how the concepts learned during the NTI Web Design training can be combined to build a complete, structured, responsive frontend project.
+</div>
 
 ---
 
-# 🎯 Project Concept
+## Table of Contents
 
-Travora was designed around the idea of creating a **digital travel platform** where users can explore different aspects of a trip from one website.
+- [Project Overview](#project-overview)
+- [Problem Statement & Objectives](#problem-statement--objectives)
+- [Key Features](#key-features)
+- [Application Screenshots](#application-screenshots)
+- [Technology Stack](#technology-stack)
+- [Architecture & System Workflow](#architecture--system-workflow)
+- [Core Technical Implementation](#core-technical-implementation)
+- [My Role & Contributions](#my-role--contributions)
+- [Project Structure](#project-structure)
+- [Installation & Local Setup](#installation--local-setup)
+- [Usage & Interactive Workflows](#usage--interactive-workflows)
+- [Quality Assurance & Limitations](#quality-assurance--limitations)
+- [Future Improvements](#future-improvements)
+- [Author & Contact](#author--contact)
 
-Instead of limiting the website to destinations only, the project brings together several parts of the travel experience:
+---
 
-```text
-                    TRAVORA
-                       │
-        ┌──────────────┼──────────────┐
-        │              │              │
-   Destinations      Tours          Rooms
-        │              │              │
-   Explore Places   Search Tours   Search Rooms
-        │              │              │
-        └──────────────┼──────────────┘
-                       │
-                 Pricing & Booking
-                       │
-              ┌────────┴────────┐
-              │                 │
-            Blog             Gallery
-              │                 │
-              └────────┬────────┘
-                       │
-                 Contact & Support
+## Project Overview
+
+**Travora** is a 28-page responsive travel and tourism web platform developed collaboratively by **KO Squad** as the capstone project for the **NTI Web Design Training Program (120 Hours)**.
+
+Rather than stopping at a single promotional landing page, Travora implements end-to-end frontend user journeys across regional destination catalogs, tour discovery and filtering, hotel room search and booking carts, dynamic URL-driven tour and blog detail pages, a multi-mode photo gallery, persistent multi-currency conversion, and validated client-side forms—all with zero build tooling or backend dependencies.
+
+---
+
+## Problem Statement & Objectives
+
+### Problem Statement
+
+Travelers planning trips often navigate fragmented interfaces for destination research, tour packages, accommodation comparison, and pricing. Designing a unified frontend experience across 28 pages requires consistent visual hierarchy, shared interactive behavior, and responsive layouts that scale cleanly across desktop, tablet, and mobile viewports.
+
+### Objectives
+
+- Deliver a cohesive, multi-page travel platform covering **Destinations**, **Tours**, **Rooms**, **Pricing**, **Blog**, **Gallery**, and **Support**.
+- Implement client-side interactivity (multi-criteria search filtering, sorting, dynamic detail pages, currency conversion, carousels, and form validation) using pure Vanilla JavaScript.
+- Maintain a centralized design system (CSS custom properties + Bootstrap 5.3.8) across a 5-person frontend team.
+- Ensure zero-build static portability so the site runs directly in any browser or static hosting environment.
+
+---
+
+## Key Features
+
+- **Regional Destination Catalog**: Dedicated overview (`destinations.html`) and 6 regional pages (Western Europe, South Africa, Scandinavia, Egypt, Asia, America) with interactive hover overlays and tour counts.
+- **Interactive Tour Search & Filtering**: Filter 12 tour cards by destination, tour type, duration range (`1–3`, `4–7`, `8–14`, `15+` days), max price slider, minimum star rating, and feature checkboxes, with dynamic sorting by popularity, price, rating, or duration.
+- **Interactive Room Search & Accommodation Suite**: Filter 6 room offerings by destination, price range, room category (Standard, Deluxe, Suite, Penthouse), amenities, and rating, paired with 6 dedicated room detail pages and a Room Cart checkout view.
+- **Dynamic URL-Driven Detail Pages**:
+  - `tour-details.html?tour=<slug>` dynamically renders any of 18 tours (gallery thumbnails, itinerary, inclusions, map link, FAQs, reviews, and rotating related tours).
+  - `blog-details.html?post=<id>` dynamically loads any of 6 travel articles with tag lists, author metadata, previous/next navigation, and a validated comment form.
+- **Persistent Multi-Currency Switcher**: Switch between `USD`, `EUR`, `GBP`, and `EGP` from the navbar; updates `[data-price-usd]` elements in real time and persists the user's preference in `localStorage`.
+- **Multi-Mode Photo Gallery**: Features a custom mouse/touch draggable horizontal scrollbar, autoplay carousel, thumbnail switcher, and keyboard-accessible lightbox (`Esc`, `←`, `→`).
+- **Comprehensive Form Validation & Toast System**: Shared Bootstrap 5 toast notifications and client-side validation for Login, Registration, Contact, Tour Booking, Service Enquiry, Room Cart, Newsletter, and Blog Comments.
+- **Responsive Navigation & Micro-Interactions**: Sticky glassmorphism navbar with scroll shadow, viewport-adaptive multi-card carousels (1/2/3/4 cards), `IntersectionObserver`-driven animated stat counters, and smooth back-to-top scrolling.
+
+---
+
+## Application Screenshots
+
+### Homepage & Hero Search
+![Travora Homepage](docs/screenshots/homepage.png)
+*Main landing page featuring the sticky navigation bar, currency switcher, hero showcase, overlapping quick-search bar, and animated statistics section.*
+
+### Destinations Catalog
+![Travora Destinations](docs/screenshots/destinations.png)
+*Regional destination directory with tour count badges and interactive card hover transitions.*
+
+### Tour Search & Multi-Criteria Filtering
+![Travora Tour Search](docs/screenshots/tour-search.png)
+*Client-side tour discovery interface with sidebar filters (destination, duration, tour type, price range, rating, features) and live sorting.*
+
+### Dynamic Tour Details (`?tour=austria`)
+![Travora Tour Details](docs/screenshots/tour-details.png)
+*URL-parameterized tour page dynamically rendering the Austria 6-day itinerary, interactive thumbnail gallery, pricing, and booking form.*
+
+### Room Search & Accommodation Filtering
+![Travora Room Search](docs/screenshots/room-search.png)
+*Accommodation search interface supporting destination, price slider, room category, amenity filtering, and popularity/price sorting.*
+
+### Photo Gallery
+![Travora Photo Gallery](docs/screenshots/gallery.png)
+*Visual travel showcase supporting lightbox preview, draggable horizontal scrolling, and thumbnail navigation.*
+
+---
+
+## Technology Stack
+
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Markup** | HTML5 | Semantic multi-page structure across 28 pages |
+| **Styling** | CSS3 (`assets/CSS/Style.css`) | Design tokens (`:root` variables), custom components, hover transitions, responsive overrides |
+| **UI Framework** | Bootstrap 5.3.8 (local bundle) | Responsive 12-column grid, navbar, modals, accordions, toasts, and form controls |
+| **Interactivity** | Vanilla JavaScript (`assets/js/script.js`) | Dynamic routing/loaders, filtering/sorting, currency conversion, validation, carousels, lightbox |
+| **Icons** | Bootstrap Icons 1.11.3 (CDN) | Consistent UI iconography |
+| **Typography** | Google Fonts (`Neuton` & `Roboto`) | Editorial serif headings paired with clean sans-serif UI text |
+
+---
+
+## Architecture & System Workflow
+
+Travora follows a **shared-asset, multi-page static frontend architecture**. All 28 HTML documents reference a unified CSS and JavaScript layer so styles and interactions remain consistent across pages while leveraging browser caching.
+
+```mermaid
+flowchart LR
+    Home["index.html"] --> Dest["Destinations (7 pages)"]
+    Home --> Tours["Tour Grid & Search"]
+    Home --> Rooms["Room Grid & Search"]
+    Home --> Content["Blog, Gallery, About, Services, Contact"]
+
+    Dest --> TourDetail["tour-details.html?tour=slug"]
+    Tours --> TourDetail
+    Rooms --> RoomDetail["Room Detail Pages (6) & Room Cart"]
+    Content --> BlogDetail["blog-details.html?post=id"]
+
+    subgraph Shared["Shared Frontend Core"]
+        CSS["bootstrap.min.css + Style.css"]
+        JS["bootstrap.bundle.min.js + script.js"]
+        LS["localStorage (tt-currency)"]
+    end
+
+    JS <--> LS
 ```
 
-This structure gives the website a more complete travel-platform feel and allows different sections of the site to work together as one consistent experience.
+For a detailed breakdown of module responsibilities, CSS design tokens, and data flow, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
-# 🧭 Website Experience
+## Core Technical Implementation
 
-The website is organized into several interconnected areas.
-
-## 🏠 Home Page
-
-The Home Page acts as the main entry point to Travora.
-
-It introduces the travel experience and provides access to the major sections of the website.
-
-The homepage includes travel-focused visual content, navigation, featured sections, destination cards, tour-related content, and interactive components.
-
-The design uses visual hierarchy to guide visitors from the main introduction toward the different travel services available throughout the website.
+- **Design System Tokens**: Centralized CSS custom properties in `assets/CSS/Style.css` (`--tt-blue: #5c98f2`, `--tt-dark: #1e2d3d`, `--tt-text: #333333`) override Bootstrap primary states so brand styling propagates uniformly.
+- **Feature-Guarded Controller (`assets/js/script.js`)**: A single `DOMContentLoaded` entry point checks for page-specific DOM hooks before attaching listeners, preventing null-reference errors across heterogeneous pages.
+- **URL Parameter Routing**: `URLSearchParams` powers both `tour-details.html?tour=<slug>` (18 tours with fallback defaults and slug aliases) and `blog-details.html?post=<id>` (6 posts with automatic prev/next pagination).
+- **Client-Side Search Engine**: DOM `data-*` attributes (`data-dest`, `data-type`, `data-duration-days`, `data-price-usd`, `data-rating`, `data-features`, `data-amenities`, `data-popularity`) drive zero-latency filtering and DOM re-ordering without external libraries.
+- **State Persistence**: Selected currency is saved in `localStorage` (`tt-currency`) and re-applied automatically on page navigation and after dynamic tour price injection.
 
 ---
 
-# 🌎 Destinations
+## My Role & Contributions
 
-Travora includes a dedicated destination section where users can explore different parts of the world.
+Travora was built by **KO Squad** (5 members) during the **120-hour NTI Web Design Training Program** (90 hours technical web design + 30 hours freelancing).
 
-### Available Destination Pages
+### Personal Contributions — Noura Maher Elamin (Team Leader & Web Designer)
 
-* 🌍 Destinations
-* 🇪🇬 Egypt
-* 🌎 America
-* 🌏 Asia
-* ❄️ Scandinavia
-* 🌍 South Africa
-* 🇪🇺 Western Europe
+- **System Architecture & Integration**: Defined the multi-page site structure, shared navigation system, relative path conventions, and unified integration of pages developed across the team.
+- **Core Pages Developed**: Designed and implemented the **Home Page** (`index.html`), **Destinations** hub and regional pages, **Tour Search** (`pages/tour-search.html`), **Room Search** (`pages/room-search.html`), **Blog** (`pages/blog.html` & `pages/blog-details.html`), and **Contact** (`pages/contact.html`).
+- **JavaScript Engineering**: Built and integrated the shared interactive layer in `assets/js/script.js`, including the multi-currency switcher with `localStorage`, multi-criteria tour and room search/sort engines, dynamic URL-based detail loaders, responsive multi-card carousels, `IntersectionObserver` counters, and client-side form validation with Bootstrap toasts.
+- **UI Consistency & QA**: Enforced the shared color palette, typography (`Neuton` + `Roboto`), responsive breakpoints, and cross-page visual alignment while coordinating task ownership across teammates.
 
-Each destination area provides a dedicated page rather than placing all destinations into a single long section.
+### Team Contributions (KO Squad)
 
-This structure makes the website easier to navigate and provides a foundation for expanding the project with additional destinations in the future.
-
----
-
-# ✈️ Tours
-
-The Tours section is one of the main components of Travora.
-
-Users can browse and search for available tours through multiple interfaces.
-
-### Tour Pages
-
-* Tour List
-* Tour Grid
-* Tour Search
-* Tour Details
-* Date & Pricing
-
-### Tour Grid
-
-The Tour Grid presents tours using visual cards that allow users to scan available travel options quickly.
-
-The cards are designed with:
-
-* Destination imagery
-* Tour information
-* Pricing
-* Ratings
-* Discount information
-* Interactive hover effects
-
-The custom stylesheet defines reusable tour-card behavior, including image sizing, hover transitions, pricing styles, discount badges, and star ratings.
+| Member | Assigned Pages & Focus |
+| :--- | :--- |
+| **Ahmed Salah** | About Us (`about-us.html`), Our Service (`our-service.html`), Gallery (`gallery.html`) |
+| **Lana Amr** | Room Grid (`room-grid.html`), Room Cart (`room-cart.html`), Price Table (`price-table.html`) |
+| **Mariam Gamal** | Tour Grid (`tour-grid.html`), Date & Pricing (`data-pricing.html`) |
+| **Nada Saad** | Project organization and team coordination support |
 
 ---
 
-# 🔎 Tour Search
-
-The Tour Search page provides a dedicated interface for searching through travel options.
-
-This separates the **discovery experience** from the general Tour Grid and gives the website a more complete travel-platform structure.
-
-The search-oriented pages also demonstrate how forms and input components can be integrated into a responsive Bootstrap layout.
-
----
-
-# 📋 Tour Details
-
-The Tour Details page provides a more detailed view of an individual tour.
-
-Instead of showing only a card-level summary, the user can access a dedicated page containing more information about the selected travel experience.
-
-This creates a natural user journey:
+## Project Structure
 
 ```text
-Tour Grid
-    ↓
-Discover a Tour
-    ↓
-Tour Details
-    ↓
-Date & Pricing
-    ↓
-Booking / Interaction
-```
-
----
-
-# 🏨 Accommodation & Rooms
-
-Travora also includes a dedicated accommodation section.
-
-### Room Pages
-
-* Room Grid
-* Room Search
-* Room Cart
-* Standard Room
-* Standard Deluxe
-* Penthouse
-
-The room section was designed to give users a separate experience for exploring accommodation options.
-
----
-
-## 🛏️ Room Grid
-
-The Room Grid displays accommodation options in a structured card-based layout.
-
-Room cards use the same visual principles as the tour cards, including:
-
-* Consistent image dimensions
-* Rounded corners
-* Hover elevation
-* Responsive layout
-* Clean typography
-* Clear information hierarchy
-
-The custom CSS defines reusable room-card components and hover interactions.
-
----
-
-## 🔎 Room Search
-
-The Room Search page provides a dedicated interface for finding accommodation.
-
-This keeps room discovery separate from the general tour experience and demonstrates how a multi-purpose travel website can organize different types of user journeys.
-
----
-
-## 🛒 Room Cart
-
-The Room Cart represents the next step after discovering an accommodation option.
-
-The presence of a dedicated cart page creates a more complete booking-oriented user flow:
-
-```text
-Room Search
-     ↓
-Room Grid
-     ↓
-Room Details
-     ↓
-Room Cart
-```
-
----
-
-## 🏨 Room Categories
-
-Travora also includes dedicated accommodation pages such as:
-
-* Standard Room
-* Standard Deluxe
-* Penthouse
-
-This allows different room types to have their own dedicated presentation.
-
----
-
-# 💰 Pricing System
-
-Pricing is an important part of the Travora experience.
-
-The website includes:
-
-* Price Table
-* Tour Pricing
-* Room Pricing
-* Discounted Prices
-* Old/New Price Display
-* Currency Selection
-
-The custom styling provides dedicated visual treatment for pricing elements, including primary-color pricing and discount badges.
-
----
-
-# 💱 Currency Switcher
-
-One of the interactive features implemented with JavaScript is the currency switcher.
-
-Users can select between:
-
-* USD
-* EUR
-* GBP
-* EGP
-
-The selected currency is stored in `localStorage`, allowing the preference to remain available while navigating through the website.
-
-The JavaScript also handles the conversion and visual updating of elements that contain USD-based prices.
-
-This feature demonstrates practical usage of:
-
-* JavaScript objects
-* DOM manipulation
-* `localStorage`
-* Event listeners
-* Dynamic content updates
-
----
-
-# 📝 Blog
-
-Travora includes a dedicated Blog section designed for travel-related content.
-
-The Blog provides a different type of content experience from the destination and tour pages.
-
-The project also includes a **Blog Comment Form**, allowing users to interact with the content through a validated form.
-
-The comment form checks:
-
-* Name
-* Email
-* Comment
-
-and provides user feedback through the project's toast notification system.
-
----
-
-# 📸 Gallery
-
-The Gallery provides a visual showcase of travel destinations and experiences.
-
-Rather than relying entirely on text-based content, the gallery allows the website to communicate the travel concept visually.
-
-This is especially important for a travel website because imagery is a major part of how users explore destinations and accommodation.
-
----
-
-# 📩 Contact
-
-Travora includes a dedicated Contact page that allows users to interact with the website through a contact form.
-
-The form includes client-side validation for required information such as:
-
-* First Name
-* Last Name
-* Email
-* Subject
-* Message
-* Terms agreement
-
-Invalid fields receive visual validation feedback, while successful submissions trigger a success notification.
-
----
-
-# 🔐 Authentication Interface
-
-The project also contains Login and Registration interfaces.
-
-### Login Validation
-
-The login form checks:
-
-* Email availability
-* Email format
-* Password availability
-* Minimum password length
-
-### Registration Validation
-
-The registration form checks:
-
-* Name
-* Email
-* Email format
-* Password
-* Password confirmation
-
-These interactions are implemented on the frontend using JavaScript validation and Bootstrap components.
-
----
-
-# 📬 Newsletter
-
-Newsletter forms are included as part of the website's communication experience.
-
-Users can submit their email address, and the JavaScript validates the email before displaying a success or error notification.
-
----
-
-# ⚡ Interactive Features
-
-Travora is not a collection of static HTML pages. JavaScript was used to add interaction across the website.
-
-## 🔔 Toast Notifications
-
-A reusable toast notification helper was implemented to display success and error messages.
-
-The system dynamically creates Bootstrap toast elements and removes them after they disappear.
-
-This allows different forms and actions to use the same notification mechanism.
-
----
-
-## 📝 Form Validation
-
-Client-side validation is implemented for multiple forms throughout the project.
-
-Supported forms include:
-
-* Login
-* Registration
-* Contact
-* Booking
-* Newsletter
-* Blog Comments
-
-The validation system checks user input before allowing the interaction to continue.
-
-This creates immediate feedback instead of leaving the user without an explanation of what went wrong.
-
----
-
-## 🎠 Responsive Multi-Card Carousel
-
-Travora includes custom multi-card carousels.
-
-The number of visible cards changes according to the screen width:
-
-```text
-Mobile       → 1 card
-Tablet       → 2 cards
-Desktop      → 3 cards
-Large Desktop → 4 cards
-```
-
-The JavaScript calculates the visible number of items and updates the carousel position dynamically.
-
-This is an example of combining JavaScript behavior with responsive design principles.
-
----
-
-# 📌 Navbar & Navigation
-
-Navigation is a major part of the project because Travora contains many pages.
-
-The shared navigation provides access to major sections including:
-
-* Home
-* Pages
-* Destinations
-* Tours
-* Rooms
-* Search
-* Blog
-* Currency
-
-The navbar also includes a scroll interaction that adds a shadow after the user scrolls down the page.
-
-This provides visual separation between the navigation and the page content.
-
----
-
-# ⬆️ Back To Top
-
-A Back-to-Top interaction is included for longer pages.
-
-When the user scrolls beyond a specific point, the button becomes visible.
-
-Clicking the button smoothly scrolls the user back to the top of the page.
-
-This improves navigation on pages containing large amounts of content.
-
----
-
-# 🎨 Design System
-
-Travora uses a consistent visual language throughout the website.
-
-The custom stylesheet defines reusable design variables for:
-
-* Primary colors
-* Typography
-* Text colors
-* Borders
-* Footer colors
-* Hover states
-
-### 🎨 Main Color Palette
-
-```text
-Primary Blue   #5c98f2
-Hover Blue     #4a85e0
-Light Blue     #e8f0fe
-Dark           #1e2d3d
-Text           #333333
-Muted Text     #555b6d
-```
-
-These variables are centralized in the stylesheet, making the design system easier to maintain and modify.
-
----
-
-# ✍️ Typography
-
-Travora uses two main font families:
-
-### Neuton
-
-Used primarily for:
-
-* Headings
-* Section titles
-* Major visual text
-* Card headings
-
-### Roboto
-
-Used primarily for:
-
-* Body text
-* Navigation
-* Forms
-* Interface elements
-
-The combination creates a visual distinction between headings and supporting content.
-
----
-
-# 🖱️ Hover & Motion Design
-
-The website uses subtle animations and transitions to make the interface more interactive.
-
-Examples include:
-
-### Destination Cards
-
-* Image zoom
-* Card elevation
-* Overlay appearance
-* Hover content
-
-### Tour Cards
-
-* Card elevation
-* Smooth transform
-* Image presentation
-
-### Room Cards
-
-* Hover elevation
-* Smooth transitions
-
-### Navigation
-
-* Color transitions
-* Dropdown interactions
-* Scroll shadow
-
-The goal of these effects is to provide visual feedback without making the interface unnecessarily complicated.
-
----
-
-# 📱 Responsive Web Design
-
-Responsive design was one of the core objectives of the technical training.
-
-Travora was built to adapt its layout across:
-
-* 💻 Desktop
-* 💻 Laptop
-* 📱 Tablet
-* 📱 Mobile
-
-Bootstrap's grid system provides the main responsive structure, while custom CSS and JavaScript handle additional responsive behavior.
-
-The carousel functionality, for example, changes the number of visible cards according to the viewport width.
-
----
-
-# 🧩 Technology Stack
-
-| Technology          | Purpose                             |
-| ------------------- | ----------------------------------- |
-| **HTML5**           | Page structure and semantic content |
-| **CSS3**            | Custom styling and visual design    |
-| **Bootstrap 5.3.8** | Responsive layout and UI components |
-| **JavaScript**      | Interactions and dynamic behavior   |
-| **Bootstrap Icons** | Interface icons                     |
-| **Google Fonts**    | Typography                          |
-
-## Bootstrap 5.3.8 is used as the project's primary frontend framework, while `Style.css` provides the Travora-specific visual system and components.
-
-# 🏗️ Project Architecture
-
-The website follows a **multi-page frontend architecture**.
-
-Instead of putting the entire website into one HTML file, functionality and content are divided into dedicated pages.
-
-The general structure can be viewed as:
-
-```text
-Travora
-│
-├── Core Pages
-│   ├── Home
-│   ├── About
-│   ├── Services
-│   ├── Contact
-│   ├── Blog
-│   └── Gallery
-│
-├── Destinations
-│   ├── Destinations
-│   ├── Egypt
-│   ├── America
-│   ├── Asia
-│   ├── Scandinavia
-│   ├── South Africa
-│   └── Western Europe
-│
-├── Tours
-│   ├── Tour List
-│   ├── Tour Grid
-│   ├── Tour Search
-│   ├── Tour Details
-│   └── Date & Pricing
-│
-├── Rooms
-│   ├── Room Grid
-│   ├── Room Search
-│   ├── Room Cart
-│   ├── Standard Room
-│   ├── Standard Deluxe
-│   └── Penthouse
-│
-└── Pricing
-    └── Price Table
-```
-
-This organization makes each major feature independently accessible while keeping the overall website connected through the navigation system.
-
----
-
-# 📂 Project Structure
-
-```text
-Travora/
-│
+Travora-Travel-Website-main/
+├── index.html                      # Main entry point (Homepage)
+├── README.md                       # Project documentation
+├── .gitignore                      # Git ignore rules
+├── .vscode/
+│   └── settings.json               # Live Server port configuration (5501)
 ├── assets/
-│   │
 │   ├── CSS/
-│   │   ├── bootstrap.min.css
-│   │   └── Style.css
-│   │
-│   ├── JS/
-│   │   ├── bootstrap.bundle.min.js
-│   │   └── script.js
-│   │
-│   └── Images/
-│       └── ...
-│
-├── index.html
-│
-├── about-us.html
-├── our-service.html
-├── contact.html
-├── blog.html
-├── gallery.html
-│
-├── destinations.html
-├── egypt.html
-├── america.html
-├── asia.html
-├── scandinavia.html
-├── south-africa.html
-└── western-europe.html
-│
-├── tour-grid.html
-├── tour-search.html
-├── tour-details.html
-└── data-pricing.html
-│
-├── room-grid.html
-├── room-search.html
-├── room-cart.html
-├── standard-room.html
-├── standard-deluxe.html
-└── penthouse.html
-│
-└── price-table.html
+│   │   ├── bootstrap.min.css       # Bootstrap 5.3.8 framework
+│   │   └── Style.css               # Travora custom design system & page styles
+│   ├── js/
+│   │   ├── bootstrap.bundle.min.js # Bootstrap 5.3.8 JS + Popper
+│   │   └── script.js               # Centralized interactive JavaScript controller
+│   └── Images/                     # Static visual assets (destinations, tours, rooms, team, brand)
+├── pages/
+│   ├── about-us.html               # Company profile, team, and FAQ accordion
+│   ├── our-service.html            # Travel services, video modal, and enquiry form
+│   ├── contact.html                # Validated contact form and office details
+│   ├── gallery.html                # Lightbox, carousel, and draggable horizontal gallery
+│   ├── destinations.html           # All destinations overview
+│   ├── america.html                # Regional destination pages (6)
+│   ├── asia.html
+│   ├── egypt.html
+│   ├── scandinavia.html
+│   ├── south-africa.html
+│   ├── western-europe.html
+│   ├── tour-grid.html              # Tour catalog grid
+│   ├── tour-search.html            # Interactive tour filter & sort interface
+│   ├── tour-details.html           # Dynamic URL-driven tour detail page (?tour=<slug>)
+│   ├── data-pricing.html           # Tour departure dates & pricing schedule
+│   ├── room-grid.html              # Accommodation catalog grid
+│   ├── room-search.html            # Interactive room filter & sort interface
+│   ├── room-cart.html              # Room booking cart & guest checkout form
+│   ├── standard-room.html          # Individual room detail pages (6)
+│   ├── standard-deluxe.html
+│   ├── junior-suite.html
+│   ├── grand-suite.html
+│   ├── luxury-suite.html
+│   ├── penthouse.html
+│   ├── blog.html                   # Travel blog listing
+│   ├── blog-details.html           # Dynamic URL-driven article view (?post=<id>)
+│   └── price-table.html            # Comparative pricing plans
+└── docs/
+    ├── ARCHITECTURE.md             # Technical architecture documentation
+    └── screenshots/                # Live application screenshots
+        ├── homepage.png
+        ├── destinations.png
+        ├── tour-search.png
+        ├── tour-details.png
+        ├── room-search.png
+        └── gallery.png
 ```
 
 ---
 
-# 👥 KO Squad — Project Team
+## Installation & Local Setup
 
-Travora was developed as a collaborative project.
+Travora is a pure frontend application—no package manager, build step, or database is required.
 
-The website was divided into different sections so that each team member could work on specific pages while maintaining the same overall visual language.
+### Option 1: Open Directly in a Browser
 
-## 👩‍💻 Noura Maher
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/nouramaherelamin/Travora-Travel-Website.git
+   cd Travora-Travel-Website
+   ```
+2. Open `index.html` directly in any modern web browser.
 
-### Team Leader — Web Designer
+### Option 2: Run with a Local HTTP Server (Recommended)
 
-Responsibilities:
+Using a local server matches production static hosting behavior and ensures clean URL query routing:
 
-* Website Architecture
-* Home Page
-* Contact
-* Blog
-* Destinations
-* Tour Search
-* Room Search
-* UI consistency
-* Responsive implementation
-* JavaScript interactions
-* Team coordination
-###### 🤝 Team Leadership
-###### As Team Leader, I also helped coordinate the work between the different team members and maintain consistency across the project.
-###### This required thinking about the project as one complete website rather than a collection of unrelated pages.
+- **VS Code Live Server**: Open the folder in VS Code and click **Go Live** (configured for port `5501` in `.vscode/settings.json`).
+- **Python**:
+  ```bash
+  python -m http.server 5501
+  ```
+- **Node.js**:
+  ```bash
+  npx serve -l 5501 .
+  ```
 
-
----
-
-## 👨‍💻 Ahmed Salah
-
-Responsibilities:
-
-* About Us
-* Our Service
-* Gallery
+Then visit `http://127.0.0.1:5501/index.html`.
 
 ---
 
-## 👩‍💻 Lana Amr
+## Usage & Interactive Workflows
 
-Responsibilities:
-
-* Room Grid
-* Room Cart
-* Price Table
-
----
-
-## 👩‍💻 Mariam Gamal
-
-Responsibilities:
-
-* Tour List
-* Tour Grid
-* Date & Pricing
+- **Switch Currency**: Use the currency dropdown in the top-right navbar (`USD`, `EUR`, `GBP`, `EGP`). Prices across pages update automatically and persist across reloads.
+- **Filter Tours**: Navigate to **Search → Tour Search** (`pages/tour-search.html`), adjust the destination, duration, price slider, rating, or feature checkboxes, and click **Apply Filters** or change the **Sort by** selector.
+- **Inspect Dynamic Tour Details**: Click any tour card or open `pages/tour-details.html?tour=austria` (or `paris`, `dubai`, `oahu`, `africa-safari`, `egypt-pyramids`, `argentina`, etc.).
+- **Filter Rooms**: Navigate to **Search → Room Search** (`pages/room-search.html`) to filter accommodations by destination, price, type, amenities, and rating.
+- **Browse Dynamic Blog Posts**: Navigate to **Blog** (`pages/blog.html`) and select any article to load `pages/blog-details.html?post=1` through `?post=6`.
 
 ---
 
-## 👩‍💻 Nada Saad
+## Quality Assurance & Limitations
 
-Responsibilities included:
+### Verified Checks
 
-* Basic project organization
-* Team coordination support
-* Participated as a member of KO Squad during the project
+- **JavaScript Syntax & Runtime**: Verified `assets/js/script.js` syntax with `node --check` and live rendering in headless Chrome across core pages.
+- **Internal Links & Asset Integrity**: Audited all 28 HTML pages, `Style.css`, and `script.js` for broken relative paths and case mismatches (0 broken references, 0 case mismatches).
 
----
+### Known Limitations
 
-# 🎓 NTI Web Design Training
-
-Travora was developed as the final project of a **120-hour NTI Web Design Training Program**.
-
-The training was divided into two major parts:
-
-```text
-                    NTI Training
-                         │
-              ┌──────────┴──────────┐
-              │                     │
-       Technical Training       Freelancing
-            90 Hours              30 Hours
-              │                     │
-       Web Design Skills       Freelance Skills
-              │                     │
-       Final Project          Personal Branding
-```
+- **Frontend-Only Simulation**: Authentication modals, booking forms, room cart checkout, newsletter signups, and blog comments perform client-side validation and display confirmation toasts without persisting data to a backend or database.
+- **Static Exchange Rates**: Currency conversion uses hardcoded client-side rates rather than a live FX API.
+- **Hero Search Query Handoff**: Submitting the homepage hero search bar passes `?q=`, `?dest=`, and `?dur=` query parameters to `pages/tour-search.html`, but `tour-search.html` does not yet auto-populate its sidebar filters from those URL parameters on load.
+- **External Icon & Font CDNs**: Google Fonts (`Neuton`, `Roboto`) and Bootstrap Icons 1.11.3 load from external CDNs and require internet connectivity for full visual fidelity.
 
 ---
 
-# 🧑‍💻 Part 1 — Technical Web Designer
+## Future Improvements
 
-### 90 Hours
-
-The technical training focused on building a strong foundation in frontend web design and development.
-
-The training covered:
-
-* HTML
-* CSS
-* Bootstrap
-* JavaScript
-* Responsive Design
-* DOM Manipulation
-* UI Development
-* Animations
-* Transitions
-* Project Planning
-* Testing
-* Debugging
+- Connect tour, room, and blog catalogs to a REST/GraphQL backend with persistent booking and user authentication.
+- Read URL query parameters (`q`, `dest`, `dur`) on `pages/tour-search.html` to pre-apply homepage hero searches automatically.
+- Deduplicate shared navbar and footer markup via a lightweight templating tool or web components.
+- Integrate a live currency exchange rate API and real-time room availability checks.
+- Add automated end-to-end tests (e.g., Playwright) for search filtering, currency switching, and form validation flows.
 
 ---
 
-# 📚 Technical Training Modules
+## Author & Contact
 
-## Module 1 — Introduction to Web Design
+<div align="center">
 
-Covered:
+**Noura Maher Elamin**
 
-* Web Design fundamentals
-* Internet and Web concepts
-* Evolution of Web Design
-* Modern Web Design principles
-* HTML fundamentals
-* HTML document structure
-* Common HTML elements
-* Forms
-* Semantic HTML
-* HTML5 elements
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nouramaherelamin/)
 
----
+[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nouramaherelamin)
 
-## Module 2 — CSS & Responsive Design
-
-Covered:
-
-* CSS syntax
-* Selectors
-* Combinators
-* Attribute selectors
-* Pseudo-classes
-* Pseudo-elements
-* Typography
-* Text styling
-* Backgrounds
-* Gradients
-* Box Model
-* Positioning
-* Display
-* Flexbox
-* Shadows
-* Transitions
-* Animations
-* 2D / 3D transforms
-* Media queries
-* Mobile-first design
-* Responsive layouts
-
-### Bootstrap
-
-Practical experience included:
-
-* Grid System
-* Containers
-* Rows
-* Columns
-* Typography
-* Components
-* Utilities
-* Responsive layouts
-
----
-
-# ⚙️ Module 3 — JavaScript
-
-The JavaScript training covered:
-
-### Fundamentals
-
-* Variables
-* Data Types
-* Operators
-* Conditions
-* Loops
-* Functions
-
-### DOM
-
-* DOM concepts
-* Selecting elements
-* Modifying elements
-* Creating elements
-* Removing elements
-* Event handling
-
-### Objects
-
-* Object literals
-* Properties
-* Methods
-* Constructor functions
-* `this`
-
-### Arrays
-
-* Array creation
-* Accessing elements
-* Array methods
-* Iteration
-* `forEach`
-* `map`
-* `filter`
-
-### Modern JavaScript
-
-* Arrow Functions
-* Destructuring
-* Spread / Rest
-* Modules
-* Classes
-
----
-
-# 🧪 Project-Based Learning
-
-The final technical stage focused on applying the learned concepts to a complete project.
-
-The project workflow included:
-
-```text
-Project Idea
-     ↓
-Requirements
-     ↓
-Planning
-     ↓
-Website Architecture
-     ↓
-Page Development
-     ↓
-Responsive Design
-     ↓
-JavaScript Interactions
-     ↓
-Testing
-     ↓
-Debugging
-     ↓
-Final Project
-```
-
-Travora served as the practical application of these concepts.
-
----
-
-# 💼 Part 2 — Landing Your Freelance Job
-
-### 30 Hours
-
-The second part of the NTI program focused on freelancing and professional development.
-
-Topics included:
-
-* Introduction to Freelancing
-* Service Identification
-* Service Offering
-* Pricing Structure
-* Project Management
-* Portfolio Development
-* Personal Branding
-* Client Communication
-* Proposal Writing
-* Freelance Platforms
-
-The training also included creating a landing page for a freelance platform such as **Upwork**.
-
----
-
-# 🎯 Skills Demonstrated Through The Project
-
-Travora demonstrates practical experience with:
-
-### Frontend Development
-
-* HTML5
-* CSS3
-* Bootstrap
-* JavaScript
-* DOM Manipulation
-
-### UI / UX Implementation
-
-* Visual hierarchy
-* Responsive layouts
-* Navigation systems
-* Cards
-* Forms
-* Interactive states
-* Hover effects
-* Transitions
-
-### Responsive Design
-
-* Mobile layouts
-* Tablet layouts
-* Desktop layouts
-* Responsive grids
-* Responsive carousels
-
-### JavaScript
-
-* Event listeners
-* DOM manipulation
-* Form validation
-* Local storage
-* Dynamic price updates
-* Toast notifications
-* Carousel logic
-
-### Teamwork
-
-* Task distribution
-* Page ownership
-* Team coordination
-* Shared design system
-* Project integration
-
----
-
-# 🚀 How To Run
-
-Travora is a frontend project and does not require a backend, database, or package installation to run the current version.
-
-### Clone the repository
-
-```bash
-git clone https://github.com/your-username/Travora.git
-```
-
-### Open the project
-
-```bash
-cd Travora
-```
-
-### Run
-
-Open:
-
-```text
-index.html
-```
-
-in a web browser.
-
-For development, **Visual Studio Code + Live Server** can be used.
-
----
-
-# 🔮 Future Improvements
-
-The current version focuses on the frontend experience and client-side functionality.
-
-Possible future development could include:
-
-* Backend integration
-* Real user authentication
-* Database integration
-* Real booking management
-* Real-time room availability
-* Online payment
-* User accounts
-* Booking history
-* Admin dashboard
-* Dynamic destination management
-* Dynamic tour management
-* API integration
-* Server-side form processing
-
----
-
-# 📌 Project Status
-
-### ✅ Completed
-
-**Final NTI Web Design Project**
-
-| Category             | Details                          |
-| -------------------- | -------------------------------- |
-| Training             | NTI Web Design                   |
-| Total Duration       | 120 Hours                        |
-| Technical Training   | 90 Hours                         |
-| Freelancing Training | 30 Hours                         |
-| Project Type         | Multi-Page Travel Website        |
-| Development          | Team Project                     |
-| Frontend             | HTML, CSS, Bootstrap, JavaScript |
-| Status               | Completed                        |
-
----
-
-# 🏆 Project Outcome
-
-Travora represents the practical outcome of the NTI Web Design training.
-
-The project brought together the technical concepts learned throughout the program into one complete frontend experience, including:
-
-* Website architecture
-* Multi-page development
-* Responsive design
-* Bootstrap layouts
-* Custom CSS
-* JavaScript interactions
-* Form validation
-* Dynamic UI behavior
-* Team collaboration
-* Testing and debugging
-
-More importantly, the project provided practical experience in working as part of a team, dividing responsibilities, maintaining a shared design direction, and integrating individually developed sections into one complete website.
-
----
-
-# 👩‍💻 Team
-
-| Name             | Role                                        |
-| ---------------- | ------------------------------------------- |
-| **Noura Maher**  | Team Leader & Web Designer                  |
-| **Ahmed Salah**  | Web Designer                                |
-| **Lana Amr**     | Web Designer                                |
-| **Mariam Gamal** | Web Designer                                |
-| **Nada Saad**    | Web Designer |
-
----
-
-# ⭐ Acknowledgment
-
-This project was developed as the **Final Project of the NTI Web Design Training Program**.
-
-Special thanks to **NTI** for providing the technical and freelancing training that supported the development of this project.
-
----
-
-<p align="center">
-  <strong>Travora — Explore. Discover. Travel.</strong>
-</p>
-
-<p align="center">
-  Made with ❤️ using HTML, CSS, Bootstrap & JavaScript
-</p>
+</div>

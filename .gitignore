@@ -1,0 +1,18 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE Temporary Files
+*.swp
+*.swo
+*~
+.idea/
+
+# Logs & Environment Files
+*.log
+.env
+.env.local
+
+# Node / Optional Local Tooling
+node_modules/

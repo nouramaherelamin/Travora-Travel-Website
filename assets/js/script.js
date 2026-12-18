@@ -63,29 +63,22 @@ document.addEventListener('DOMContentLoaded', function () {
     var symbols = { USD: '$', EUR: '€', GBP: '£', EGP: 'EGP ' };
     var sym = symbols[currency] || '$';
     document.querySelectorAll('[data-price-usd]').forEach(function (el) {
-  if (el.classList.contains('rs-card') || el.classList.contains('ts-card')) {
-    return;
-  }
+      if (el.classList.contains('rs-card') || el.classList.contains('ts-card')) {
+        return;
+      }
 
-  var base = parseFloat(el.dataset.priceUsd);
-
-  if (!isNaN(base)) {
-    var converted = Math.round(base * rate * 100) / 100;
-    var display = (converted % 1 === 0)
-      ? converted.toLocaleString()
-      : converted.toFixed(2);
-
-    el.textContent = sym + display;
-  }
-});
       var base = parseFloat(el.dataset.priceUsd);
+
       if (!isNaN(base)) {
         var converted = Math.round(base * rate * 100) / 100;
-        var display = (converted % 1 === 0) ? converted.toLocaleString() : converted.toFixed(2);
+        var display = (converted % 1 === 0)
+          ? converted.toLocaleString()
+          : converted.toFixed(2);
+
         el.textContent = sym + display;
       }
-    }
     });
+  }
 
   // Apply saved currency on page load
   var savedCurrency = localStorage.getItem('tt-currency') || 'USD';
@@ -1789,6 +1782,7 @@ document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('input[name="rsRating"]').forEach(r => {
         if (r.value === "0") r.checked = true;
       });
+      applyRoomFilters();
     };
 
     rsApplyBtn.addEventListener('click', applyRoomFilters);
@@ -1842,7 +1836,9 @@ if (rsNoResults) {
   rsNoResults.classList.add('d-none');
 }
 
-if (rsSortSelect) {
-  rsSortSelect.value = 'popularity';
-  sortRoomCards(Array.from(rsCards));
-}}
+    if (rsSortSelect) {
+      rsSortSelect.value = 'popularity';
+      sortRoomCards(Array.from(rsCards));
+    }
+  }
+});

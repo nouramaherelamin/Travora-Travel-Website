@@ -80,26 +80,32 @@ Travelers planning trips often navigate fragmented interfaces for destination re
 ![Travora Homepage](docs/screenshots/homepage.png)
 *Main landing page featuring the sticky navigation bar, currency switcher, hero showcase, overlapping quick-search bar, and animated statistics section.*
 
-### Destinations Catalog
-![Travora Destinations](docs/screenshots/destinations.png)
-*Regional destination directory with tour count badges and interactive card hover transitions.*
+## Application Screenshots
 
-### Tour Search & Multi-Criteria Filtering
-![Travora Tour Search](docs/screenshots/tour-search.png)
-*Client-side tour discovery interface with sidebar filters (destination, duration, tour type, price range, rating, features) and live sorting.*
-
-### Dynamic Tour Details (`?tour=austria`)
-![Travora Tour Details](docs/screenshots/tour-details.png)
-*URL-parameterized tour page dynamically rendering the Austria 6-day itinerary, interactive thumbnail gallery, pricing, and booking form.*
-
-### Room Search & Accommodation Filtering
-![Travora Room Search](docs/screenshots/room-search.png)
-*Accommodation search interface supporting destination, price slider, room category, amenity filtering, and popularity/price sorting.*
-
-### Photo Gallery
-![Travora Photo Gallery](docs/screenshots/gallery.png)
-*Visual travel showcase supporting lightbox preview, draggable horizontal scrolling, and thumbnail navigation.*
-
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <strong>Destinations Catalog</strong><br><br>
+      <img src="docs/screenshots/destinations.png" width="100%" alt="Travora Destinations"><br>
+      <sub>Regional destination directory with tour count badges and interactive card hover transitions.</sub>
+    </td>
+    <td align="center" width="25%">
+      <strong>Tour Search & Multi-Criteria Filtering</strong><br><br>
+      <img src="docs/screenshots/tour-search.png" width="100%" alt="Travora Tour Search"><br>
+      <sub>Client-side tour discovery with sidebar filters and live sorting.</sub>
+    </td>
+    <td align="center" width="25%">
+      <strong>Room Search & Accommodation Filtering</strong><br><br>
+      <img src="docs/screenshots/room-search.png" width="100%" alt="Travora Room Search"><br>
+      <sub>Accommodation search with price, category, amenities, and sorting filters.</sub>
+    </td>
+    <td align="center" width="25%">
+      <strong>Photo Gallery</strong><br><br>
+      <img src="docs/screenshots/gallery.png" width="100%" alt="Travora Photo Gallery"><br>
+      <sub>Travel showcase with lightbox preview, draggable scrolling, and thumbnail navigation.</sub>
+    </td>
+  </tr>
+</table>
 ---
 
 ## Technology Stack

@@ -71,12 +71,11 @@ Travelers planning trips often navigate fragmented interfaces for destination re
 ---
 
 ## Application Screenshots
-
 ### Homepage & Hero Search
 ![Travora Homepage](docs/screenshots/homepage.png)
 *Main landing page featuring the sticky navigation bar, currency switcher, hero showcase, overlapping quick-search bar, and animated statistics section.*
-
 <table width="100%">
+  
   <tr>
     <td width="50%" align="center">
       <strong>Destinations Catalog</strong><br/><br/>

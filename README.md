@@ -76,26 +76,40 @@ Travelers planning trips often navigate fragmented interfaces for destination re
 ![Travora Homepage](docs/screenshots/homepage.png)
 *Main landing page featuring the sticky navigation bar, currency switcher, hero showcase, overlapping quick-search bar, and animated statistics section.*
 
-### Destinations Catalog
-![Travora Destinations](docs/screenshots/destinations.png)
-*Regional destination directory with tour count badges and interactive card hover transitions.*
-
-### Tour Search & Multi-Criteria Filtering
-![Travora Tour Search](docs/screenshots/tour-search.png)
-*Client-side tour discovery interface with sidebar filters (destination, duration, tour type, price range, rating, features) and live sorting.*
-
-### Dynamic Tour Details (`?tour=austria`)
-![Travora Tour Details](docs/screenshots/tour-details.png)
-*URL-parameterized tour page dynamically rendering the Austria 6-day itinerary, interactive thumbnail gallery, pricing, and booking form.*
-
-### Room Search & Accommodation Filtering
-![Travora Room Search](docs/screenshots/room-search.png)
-*Accommodation search interface supporting destination, price slider, room category, amenity filtering, and popularity/price sorting.*
-
-### Photo Gallery
-![Travora Photo Gallery](docs/screenshots/gallery.png)
-*Visual travel showcase supporting lightbox preview, draggable horizontal scrolling, and thumbnail navigation.*
-
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Destinations Catalog</strong><br/>
+      <img src="docs/screenshots/destinations.png" width="100%" alt="Travora Destinations"/><br/>
+      <sub>Regional destination directory with tour count badges and interactive card hover transitions.</sub>
+    </td>
+    <td width="50%" align="center">
+      <strong>Tour Search & Multi-Criteria Filtering</strong><br/>
+      <img src="docs/screenshots/tour-search.png" width="100%" alt="Travora Tour Search"/><br/>
+      <sub>Tour discovery with sidebar filters and live sorting.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Dynamic Tour Details</strong><br/>
+      <sub><code>?tour=austria</code></sub><br/>
+      <img src="docs/screenshots/tour-details.png" width="100%" alt="Travora Tour Details"/><br/>
+      <sub>Dynamic Austria itinerary, interactive gallery, pricing, and booking form.</sub>
+    </td>
+    <td width="50%" align="center">
+      <strong>Room Search & Accommodation Filtering</strong><br/>
+      <img src="docs/screenshots/room-search.png" width="100%" alt="Travora Room Search"/><br/>
+      <sub>Accommodation search with price, category, amenities, and sorting filters.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <strong>Photo Gallery</strong><br/>
+      <img src="docs/screenshots/gallery.png" width="75%" alt="Travora Photo Gallery"/><br/>
+      <sub>Travel showcase with lightbox preview, draggable scrolling, and thumbnail navigation.</sub>
+    </td>
+  </tr>
+</table>
 ---
 
 ## Technology Stack
@@ -301,10 +315,13 @@ Then visit `http://127.0.0.1:5501/index.html`.
 
 <div align="center">
 
-**Noura Maher Elamin**
+  **Noura Maher Elamin**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nouramaherelamin/)
-
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nouramaherelamin)
+  <a href="https://www.linkedin.com/in/nouramaherelamin/">
+    <img src="https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+  </a>
+  <a href="https://github.com/nouramaherelamin">
+    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+  </a>
 
 </div>

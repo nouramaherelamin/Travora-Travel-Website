@@ -26,14 +26,13 @@
 - [My Role & Contributions](#my-role--contributions)
 - [Project Structure](#project-structure)
 - [Installation & Local Setup](#installation--local-setup)
-- [Usage & Interactive Workflows](#usage--interactive-workflows)
-- [Quality Assurance & Limitations](#quality-assurance--limitations)
+- [Usage](#usage)
+- [Testing & Quality Assurance](#testing--quality-assurance)
+- [Limitations](#limitations)
 - [Future Improvements](#future-improvements)
 - [Author & Contact](#author--contact)
 
 </details>
-
----
 
 ---
 
@@ -76,36 +75,31 @@ Travelers planning trips often navigate fragmented interfaces for destination re
 ---
 
 ## Application Screenshots
+
 ### Homepage & Hero Search
 ![Travora Homepage](docs/screenshots/homepage.png)
 *Main landing page featuring the sticky navigation bar, currency switcher, hero showcase, overlapping quick-search bar, and animated statistics section.*
-<table width="100%">
-  
-  <tr>
-    <td width="50%" align="center">
-      <strong>Destinations Catalog</strong><br/><br/>
-      <img src="docs/screenshots/destinations.png" width="100%" alt="Travora Destinations"/><br/>
-      <sub>Regional destination directory with tour count badges and interactive card hover transitions.</sub>
-    </td>
-    <td width="50%" align="center">
-      <strong>Tour Search & Multi-Criteria Filtering</strong><br/><br/>
-      <img src="docs/screenshots/tour-search.png" width="100%" alt="Travora Tour Search"/><br/>
-      <sub>Tour discovery with sidebar filters and live sorting.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <strong>Room Search & Accommodation Filtering</strong><br/><br/>
-      <img src="docs/screenshots/room-search.png" width="100%" alt="Travora Room Search"/><br/>
-      <sub>Accommodation search with price, category, amenities, and sorting filters.</sub>
-    </td>
-    <td width="50%" align="center">
-      <strong>Photo Gallery</strong><br/><br/>
-      <img src="docs/screenshots/gallery.png" width="100%" alt="Travora Photo Gallery"/><br/>
-      <sub>Travel showcase with lightbox preview, draggable scrolling, and thumbnail navigation.</sub>
-    </td>
-  </tr>
-</table>
+
+### Destinations Catalog
+![Travora Destinations](docs/screenshots/destinations.png)
+*Regional destination directory with tour count badges and interactive card hover transitions.*
+
+### Tour Search & Multi-Criteria Filtering
+![Travora Tour Search](docs/screenshots/tour-search.png)
+*Client-side tour discovery interface with sidebar filters (destination, duration, tour type, price range, rating, features) and live sorting.*
+
+### Dynamic Tour Details (`?tour=austria`)
+![Travora Tour Details](docs/screenshots/tour-details.png)
+*URL-parameterized tour page dynamically rendering the Austria 6-day itinerary, interactive thumbnail gallery, pricing, and booking form.*
+
+### Room Search & Accommodation Filtering
+![Travora Room Search](docs/screenshots/room-search.png)
+*Accommodation search interface supporting destination, price slider, room category, amenity filtering, and popularity/price sorting.*
+
+### Photo Gallery
+![Travora Photo Gallery](docs/screenshots/gallery.png)
+*Visual travel showcase supporting lightbox preview, draggable horizontal scrolling, and thumbnail navigation.*
+
 ---
 
 ## Technology Stack
@@ -146,17 +140,37 @@ flowchart LR
     JS <--> LS
 ```
 
-For a detailed breakdown of module responsibilities, CSS design tokens, and data flow, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+<details>
+<summary><strong>View Detailed Architecture Breakdown</strong></summary>
+
+- **Zero-Build Static Delivery**: Every page runs directly in the browser or on static hosts (GitHub Pages, Netlify, Vercel) without bundlers or backend APIs.
+- **Five Functional Domains**:
+  - **Core & Marketing** (`index.html`, `about-us.html`, `our-service.html`, `contact.html`, `gallery.html`)
+  - **Destinations** (`destinations.html` + 6 regional catalogs)
+  - **Tours** (`tour-grid.html`, `tour-search.html`, `tour-details.html`, `data-pricing.html`)
+  - **Accommodation & Rooms** (`room-grid.html`, `room-search.html`, `room-cart.html` + 6 room detail pages)
+  - **Editorial & Pricing** (`blog.html`, `blog-details.html`, `price-table.html`)
+- **Progressive Feature Activation**: `assets/js/script.js` executes inside a single `DOMContentLoaded` listener and guards every page-specific module with DOM presence checks (`if (mainTourImg)`, `if (tsApplyBtn && tsCardsContainer)`, etc.), preventing null-reference errors on other pages.
+- **Full Documentation**: See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the complete component matrix, CSS design tokens, sequence diagram, and design trade-offs.
+
+</details>
 
 ---
 
 ## Core Technical Implementation
 
-- **Design System Tokens**: Centralized CSS custom properties in `assets/CSS/Style.css` (`--tt-blue: #5c98f2`, `--tt-dark: #1e2d3d`, `--tt-text: #333333`) override Bootstrap primary states so brand styling propagates uniformly.
-- **Feature-Guarded Controller (`assets/js/script.js`)**: A single `DOMContentLoaded` entry point checks for page-specific DOM hooks before attaching listeners, preventing null-reference errors across heterogeneous pages.
-- **URL Parameter Routing**: `URLSearchParams` powers both `tour-details.html?tour=<slug>` (18 tours with fallback defaults and slug aliases) and `blog-details.html?post=<id>` (6 posts with automatic prev/next pagination).
-- **Client-Side Search Engine**: DOM `data-*` attributes (`data-dest`, `data-type`, `data-duration-days`, `data-price-usd`, `data-rating`, `data-features`, `data-amenities`, `data-popularity`) drive zero-latency filtering and DOM re-ordering without external libraries.
-- **State Persistence**: Selected currency is saved in `localStorage` (`tt-currency`) and re-applied automatically on page navigation and after dynamic tour price injection.
+Travora combines a Bootstrap-first styling strategy with a single centralized Vanilla JavaScript controller (`assets/js/script.js`) that powers routing, filtering, currency conversion, and UI state across all 28 pages.
+
+<details>
+<summary><strong>View Technical Implementation Details</strong></summary>
+
+- **Design System Tokens (`assets/CSS/Style.css`)**: Centralized CSS custom properties (`--tt-blue: #5c98f2`, `--tt-dark: #1e2d3d`, `--tt-text: #333333`) override Bootstrap primary states so brand styling propagates uniformly across all components.
+- **URL Parameter Routing**: `URLSearchParams` powers both `tour-details.html?tour=<slug>` (18 tours with fallback defaults and slug aliases `paris-eiffel` / `paris-enquiry` → `paris`) and `blog-details.html?post=<id>` (6 posts with automatic Previous/Next pagination).
+- **Client-Side Search & Sort Engine**: DOM `data-*` attributes (`data-dest`, `data-type`, `data-duration-days`, `data-price-usd`, `data-rating`, `data-features`, `data-amenities`, `data-popularity`) drive zero-latency filtering (combining exact matches, range sliders, OR-matched room types, and AND-matched amenities/features) and live DOM sorting.
+- **Persistent Currency Conversion**: Selected currency (`USD`, `EUR`, `GBP`, `EGP`) is stored in `localStorage` under `tt-currency`, applied to `[data-price-usd]` elements on page load and after dynamic tour rendering, while skipping `.ts-card` and `.rs-card` metadata containers.
+- **Reusable Validation & Toast Helper**: A shared `showToast(message, type)` utility dynamically creates and disposes Bootstrap 5 toasts for all 8 validated forms across the platform.
+
+</details>
 
 ---
 
@@ -183,6 +197,9 @@ Travora was built by **KO Squad** (5 members) during the **120-hour NTI Web Desi
 ---
 
 ## Project Structure
+
+<details>
+<summary><strong>View Complete Project Structure</strong></summary>
 
 ```text
 Travora-Travel-Website-main/
@@ -238,11 +255,16 @@ Travora-Travel-Website-main/
         └── gallery.png
 ```
 
+</details>
+
 ---
 
 ## Installation & Local Setup
 
 Travora is a pure frontend application—no package manager, build step, or database is required.
+
+<details>
+<summary><strong>View Installation Instructions</strong></summary>
 
 ### Option 1: Open Directly in a Browser
 
@@ -269,26 +291,36 @@ Using a local server matches production static hosting behavior and ensures clea
 
 Then visit `http://127.0.0.1:5501/index.html`.
 
+</details>
+
 ---
 
-## Usage & Interactive Workflows
+## Usage
 
 - **Switch Currency**: Use the currency dropdown in the top-right navbar (`USD`, `EUR`, `GBP`, `EGP`). Prices across pages update automatically and persist across reloads.
-- **Filter Tours**: Navigate to **Search → Tour Search** (`pages/tour-search.html`), adjust the destination, duration, price slider, rating, or feature checkboxes, and click **Apply Filters** or change the **Sort by** selector.
+- **Filter Tours**: Navigate to **Search → Tour Search** (`pages/tour-search.html`), adjust destination, duration, price slider, rating, or feature checkboxes, and click **Apply Filters** or change **Sort by**.
 - **Inspect Dynamic Tour Details**: Click any tour card or open `pages/tour-details.html?tour=austria` (or `paris`, `dubai`, `oahu`, `africa-safari`, `egypt-pyramids`, `argentina`, etc.).
-- **Filter Rooms**: Navigate to **Search → Room Search** (`pages/room-search.html`) to filter accommodations by destination, price, type, amenities, and rating.
+- **Filter Rooms**: Navigate to **Search → Room Search** (`pages/room-search.html`) to filter accommodations by destination, price, room type, amenities, and rating.
 - **Browse Dynamic Blog Posts**: Navigate to **Blog** (`pages/blog.html`) and select any article to load `pages/blog-details.html?post=1` through `?post=6`.
 
 ---
 
-## Quality Assurance & Limitations
+## Testing & Quality Assurance
 
-### Verified Checks
+Core static integrity, JavaScript syntax, and live browser rendering were verified across the repository.
 
-- **JavaScript Syntax & Runtime**: Verified `assets/js/script.js` syntax with `node --check` and live rendering in headless Chrome across core pages.
-- **Internal Links & Asset Integrity**: Audited all 28 HTML pages, `Style.css`, and `script.js` for broken relative paths and case mismatches (0 broken references, 0 case mismatches).
+<details>
+<summary><strong>View Verification Summary</strong></summary>
 
-### Known Limitations
+- **JavaScript Syntax Check**: `node --check assets/js/script.js` passed with exit code `0`.
+- **Internal Reference & Case-Sensitivity Audit**: Verified all 28 HTML files, `assets/CSS/Style.css`, and `assets/js/script.js` — **0 broken internal references** and **0 case mismatches** (safe for case-sensitive Linux/GitHub Pages hosts).
+- **Live Browser Rendering**: Served locally on `http://127.0.0.1:5501` and rendered in headless Chrome across `index.html`, `destinations.html`, `tour-search.html`, `tour-details.html?tour=austria`, `room-search.html`, and `gallery.html` to confirm dynamic DOM injection, asset loading, and typography.
+
+</details>
+
+---
+
+## Limitations
 
 - **Frontend-Only Simulation**: Authentication modals, booking forms, room cart checkout, newsletter signups, and blog comments perform client-side validation and display confirmation toasts without persisting data to a backend or database.
 - **Static Exchange Rates**: Currency conversion uses hardcoded client-side rates rather than a live FX API.
